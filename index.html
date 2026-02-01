@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Zarmeen Zia | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BACKGROUND BLOBS -->
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Zarmeen Zia</h1>
+    <h2>Software Engineer</h2>
+
+    <p>
+      Software Engineering undergraduate focused on Flutter,
+      Web & UI/UX driven applications.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#projects" class="btn primary">View Work</a>
+      <a href="assets/Zarmeens_Resume.pdf" class="btn ghost" download>Download CV</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <h3>Zarmeen Zia</h3>
+    <p>App & Web Developer</p>
+
+    <div class="mini-stats">
+      <div><b>3+</b><span>Projects</span></div>
+      <div><b>Flutter</b><span>Main Skill</span></div>
+      <div><b>2025</b><span>Graduate</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects">
+  <h2>My Projects</h2>
+
+  <div class="project-grid">
+
+    <!-- PROJECT 1 -->
+    <div class="project-card">
+      <h3>Real Estate OCR App</h3>
+      <p class="project-desc">
+        Flutter-based mobile application that extracts and processes real estate data using OCR automation.
+      </p>
+      <div class="tech-stack">
+        <span>Flutter</span>
+        <span>MySQL</span>
+        <span>OCR</span>
+      </div>
+      <div class="project-actions">
+        <button class="btn primary open-modal" data-project="ocr">
+          View Screenshots / Video
+        </button>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card">
+      <h3>AI Translation App</h3>
+      <p class="project-desc">
+        Multilingual real-time translation app using NLP for seamless language conversion.
+      </p>
+      <div class="tech-stack">
+        <span>React Native</span>
+        <span>API</span>
+      </div>
+      <div class="project-actions">
+        <button class="btn primary open-modal" data-project="translation">
+          View Screenshots / Video
+        </button>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project-card">
+      <h3>Business Website</h3>
+      <p class="project-desc">
+        Responsive and SEO-optimized business website designed for a professional online presence.
+      </p>
+      <div class="tech-stack">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+      </div>
+      <div class="project-actions">
+        <button class="btn primary open-modal" data-project="website">
+          View Screenshots / Video
+        </button>
+      </div>
+    </div>
+    <!-- PROJECT 4 -->
+<div class="project-card">
+  <h3>Manual Testing</h3>
+  <p class="project-desc">
+    Performed manual testing of web applications, verifying features, UI/UX, and functionality across different devices.
+  </p>
+  <div class="tech-stack">
+    <span>Manual Testing</span>
+    <span>Test Cases</span>
+    <span>Bug Reporting</span>
+  </div>
+  <div class="project-actions">
+    <button class="btn primary open-modal" data-project="manual">
+      View Screenshots / Video
+    </button>
+  </div>
+</div>
+
+
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="contact-card">
+    <h2>Let’s Work Together</h2>
+    <p>
+      I’m open to internships, junior roles & collaborations. Feel free to reach out!
+    </p>
+    <div class="contact-actions">
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=zarmeenzia934@gmail.com" target="_blank" class="btn primary">
+        Email Me
+      </a>
+      <a href="https://www.linkedin.com/in/zarmeen-zia-a05517398" class="btn ghost">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Zarmeen Zia
+</footer>
+
+<!-- MODAL -->
+<div id="projectModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-media" id="modalMedia"></div>
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+  const modal = document.getElementById("projectModal");
+  const modalMedia = document.getElementById("modalMedia");
+  const closeBtn = document.querySelector(".close-modal");
+
+  const projectData = {
+    ocr: `
+      <video controls>
+        <source src="assets/Ideal_Real_Estate.mp4" type="video/mp4">
+      </video>
+    `,
+    translation: `
+      <div class="image-gallery">
+        <img src="assets/Translator_App_1.jpeg">
+        <img src="assets/Translator_App_2.jpeg">
+        <img src="assets/Translator_App_3.jpeg">
+      </div>
+    `,
+    website: `
+      <video controls>
+        <source src="assets/Website_Video.mp4" type="video/mp4">
+      </video>
+    `,
+   manual: `
+  <div class="manual-video-like">
+    <img src="assets/Manual_Testing.png" alt="Manual Testing Screenshot">
+  </div>
+`
+  };
+
+  document.querySelectorAll(".open-modal").forEach(btn => {
+    btn.addEventListener("click", () => {
+      modalMedia.innerHTML = projectData[btn.dataset.project] || "";
+      modal.classList.add("show");
+    });
+  });
+
+  closeBtn.onclick = () => {
+    modal.classList.remove("show");
+    modalMedia.innerHTML = "";
+  };
+
+  modal.onclick = e => {
+    if (e.target === modal) {
+      modal.classList.remove("show");
+      modalMedia.innerHTML = "";
+    }
+  };
+</script>
+
+</body>
+</html>
